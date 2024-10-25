@@ -1,0 +1,53 @@
+package uk.ac.rhul.cs2800.model;
+
+import java.util.List;
+
+/**
+ * Student Class which stores the details of the student.
+ */
+public class Student {
+  private long id;
+  private String firstName;
+  private String lastName;
+  private String username;
+  private String email;
+  private List<Grade> grades;
+  private List<Module> modules;
+
+  /**
+   * Constructor for Student Class.
+   */
+  public Student(long id, String firstName, String lastName, String username, String email) {
+    this.id = id;
+    this.firstName = firstName;
+    this.lastName = lastName;
+    this.username = username;
+    this.email = email;
+  }
+
+  /**
+   * computeAverage Method.
+   */
+  public Float computeAverage() {
+    return null;
+  }
+
+  /**
+   * addGrade Method.
+   */
+  public void addGrade(Module module, Grade grade) {}
+
+  /**
+   * getGrade Method.
+   */
+  public Grade getGrade(Module module) {
+    return null;
+  }
+
+  /**
+   * registerModule Method.
+   */
+  public void registerModule(Module mod) {
+    modules.add(mod);
+  }
+}
