@@ -1,5 +1,6 @@
 package uk.ac.rhul.cs2800.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -23,6 +24,8 @@ public class Student {
     this.lastName = lastName;
     this.username = username;
     this.email = email;
+    this.grades = new ArrayList<>();
+    this.modules = new ArrayList<>();
   }
 
   /**
