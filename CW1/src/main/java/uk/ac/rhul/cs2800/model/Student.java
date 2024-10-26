@@ -2,6 +2,7 @@ package uk.ac.rhul.cs2800.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import uk.ac.rhul.cs2800.exception.NoRegistrationException;
 
 /**
  * Student Class which stores the details of the student.
@@ -37,8 +38,15 @@ public class Student {
 
   /**
    * addGrade Method.
+   * 
    */
-  public void addGrade(Module module, Grade grade) {}
+  public void addGrade(Module module, Grade grade) throws NoRegistrationException {
+    if (modules.contains(module)) {
+      grades.add(grade);
+    } else {
+      throw new NoRegistrationException();
+    }
+  }
 
   /**
    * getGrade Method.

@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import uk.ac.rhul.cs2800.exception.NoGradeAvailableException;
 import uk.ac.rhul.cs2800.exception.NoRegistrationException;
 
 /**
@@ -28,7 +29,7 @@ public class StudentTest {
 
   // Test 1: check that addGrade adds the correct Grade to a registered Module.
   @Test
-  public void addGradeTestRegistered() {
+  public void addGradeTestRegistered() throws NoRegistrationException {
     studentTestValue.registerModule(moduleTestValue);
     studentTestValue.addGrade(moduleTestValue, gradeTestValue);
     assertEquals(50, studentTestValue.getGrade(moduleTestValue), "The grade is 50");
@@ -44,4 +45,33 @@ public class StudentTest {
     });
   }
 
+  // Test 3: checks if getGrade works when there is a registered module and an assigned grade.
+  @Test
+  public void testGetGradeRegisteredAndAssigned()
+      throws NoRegistrationException, NoGradeAvailableException {
+    studentTestValue.registerModule(moduleTestValue);
+    studentTestValue.addGrade(moduleTestValue, gradeTestValue);
+    Grade assignedGrade = studentTestValue.getGrade(moduleTestValue);
+    assertEquals(50, assignedGrade.getScore(), "The grade is 50");
+
+  }
+
+  // Test 4: check if getGrade works when there is a registered module but no assigned grade.
+  @Test
+  public void testGetGradeRegisteredModuleNoAssigned()
+      throws NoRegistrationException, NoGradeAvailableException {
+    studentTestValue.registerModule(moduleTestValue);
+    assertThrows(NoGradeAvailableException.class, () -> {
+      studentTestValue.getGrade(moduleTestValue);
+    });
+  }
+
+  // Test 5: check if getGrade works when there is an unregistered module.
+  @Test
+  public void testGetGradeUnregisteredModule()
+      throws NoRegistrationException, NoGradeAvailableException {
+    assertThrows(NoRegistrationException.class, () -> {
+      studentTestValue.getGrade(moduleTestUnregisteredValue);
+    });
+  }
 }
