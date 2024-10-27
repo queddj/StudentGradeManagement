@@ -2,6 +2,7 @@ package uk.ac.rhul.cs2800.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import uk.ac.rhul.cs2800.exception.NoGradeAvailableException;
 import uk.ac.rhul.cs2800.exception.NoRegistrationException;
 
 /**
@@ -51,8 +52,18 @@ public class Student {
   /**
    * getGrade Method.
    */
-  public Grade getGrade(Module module) {
-    return null;
+  public Grade getGrade(Module module) throws NoRegistrationException, NoGradeAvailableException {
+    if (!modules.contains(module)) {
+      throw new NoRegistrationException();
+    }
+
+    for (Grade grade : grades) {
+      if (grade.getModule().equals(module)) {
+        return grade;
+      }
+    }
+
+    throw new NoGradeAvailableException();
   }
 
   /**
