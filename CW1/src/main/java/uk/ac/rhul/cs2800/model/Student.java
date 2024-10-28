@@ -50,9 +50,9 @@ public class Student {
         throw new NoRegistrationException();
       }
     }
-    if (count == 0) {
-      throw new NoGradeAvailableException();
-    }
+    // if (count == 0) {
+    // throw new NoGradeAvailableException();
+    // }
     return totalScore / count;
   }
 
