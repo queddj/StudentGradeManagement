@@ -22,4 +22,13 @@ public class Registration {
   public Student getStudent() {
     return student;
   }
+
+  public void setModule(Module module) {
+    this.module = module;
+  }
+
+  public void setStudent() {
+    this.student = student;
+  }
 }
+

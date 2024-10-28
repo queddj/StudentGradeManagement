@@ -63,7 +63,6 @@ public class Student {
 
   /**
    * addGrade Method.
-   * 
    */
   public void addGrade(Module module, Grade grade) throws NoRegistrationException {
     if (modules.contains(module)) {
