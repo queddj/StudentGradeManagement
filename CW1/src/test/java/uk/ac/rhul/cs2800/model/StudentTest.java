@@ -111,7 +111,6 @@ public class StudentTest {
   // NoRegistrationException is thrown.
   @Test
   public void testComputeAverageUnregisteredModules() throws NoRegistrationException {
-    Grade unregisteredModuleGrade = new Grade(18, moduleTestUnregisteredValue);
     assertThrows(NoRegistrationException.class, () -> {
       studentTestValue.computeAverage();
     });
@@ -120,7 +119,7 @@ public class StudentTest {
   // Test 9: checks if grades are computed if there are no grades available. Ensure
   // NoGradeAvailableException is thrown.
   @Test
-  public void testComputeAverageNoGrades() {
+  public void testComputeAverageNoGrades() throws NoRegistrationException {
     studentTestValue.registerModule(moduleTestValue);
     assertThrows(NoGradeAvailableException.class, () -> {
       studentTestValue.computeAverage();
