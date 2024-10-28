@@ -34,31 +34,26 @@ public class Student {
    * computeAverage Method.
    */
   public Float computeAverage() throws NoRegistrationException, NoGradeAvailableException {
-    List<Grade> computeGrades = new ArrayList<>();
-    List<Module> modulesWithoutGrades = new ArrayList<>();
-    for (Module module : modules) {
-      boolean hasGrade = false;
-      for (Grade grade : grades) {
-        if (grade.getModule().equals(module)) {
-          computeGrades.add(grade);
-          hasGrade = true;
-          break;
-        }
+    if (modules.isEmpty()) {
+      throw new NoRegistrationException();
+    }
+    if (grades.isEmpty()) {
+      throw new NoGradeAvailableException();
+    }
+    float totalScore = 0;
+    int count = 0;
+    for (Grade grade : grades) {
+      if (modules.contains(grade.getModule())) {
+        totalScore += grade.getScore();
+        count++;
+      } else {
+        throw new NoRegistrationException();
       }
-      if (!hasGrade) {
-        modulesWithoutGrades.add(module);
-      }
     }
-    if (!modulesWithoutGrades.isEmpty()) {
-      throw new NoGradeAvailableException(
-          "No grades available for the registered modules" + modulesWithoutGrades);
+    if (count == 0) {
+      throw new NoGradeAvailableException();
     }
-    int totalScore = 0;
-    for (Grade grade : computeGrades) {
-      totalScore += grade.getScore();
-    }
-    return (float) totalScore / computeGrades.size();
-
+    return totalScore / count;
   }
 
   /**
