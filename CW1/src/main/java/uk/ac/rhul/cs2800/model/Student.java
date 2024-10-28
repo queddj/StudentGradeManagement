@@ -46,13 +46,8 @@ public class Student {
       if (modules.contains(grade.getModule())) {
         totalScore += grade.getScore();
         count++;
-      } else {
-        throw new NoRegistrationException();
       }
     }
-    // if (count == 0) {
-    // throw new NoGradeAvailableException();
-    // }
     return totalScore / count;
   }
 
