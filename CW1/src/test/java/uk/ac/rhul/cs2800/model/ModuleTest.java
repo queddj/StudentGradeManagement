@@ -12,11 +12,11 @@ public class ModuleTest {
   public void testModule() {
     String testCode = "CS001";
     String testName = "Computer Science";
-    boolean testMNC = true;
+    boolean testMnc = true;
 
-    Module testModule = new Module(testCode, testName, testMNC);
+    Module testModule = new Module(testCode, testName, testMnc);
     assertEquals(testCode, testModule.getCode(), "Code is CS001");
     assertEquals(testName, testModule.getName(), "Name is Computer Science");
-    assertEquals(testMNC, testModule.getMnc(), "Mnc is true");
+    assertEquals(testMnc, testModule.getMnc(), "Mnc is true");
   }
 }
