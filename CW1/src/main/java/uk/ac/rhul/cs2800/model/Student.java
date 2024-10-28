@@ -14,7 +14,7 @@ public class Student {
   private String lastName;
   private String username;
   private String email;
-  private List<Grade> grades;
+  List<Grade> grades;
   private List<Module> modules;
 
   /**
