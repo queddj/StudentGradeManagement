@@ -43,10 +43,10 @@ public class Student {
     float totalScore = 0;
     int count = 0;
     for (Grade grade : grades) {
-      // if (modules.contains(grade.getModule())) {
-      totalScore += grade.getScore();
-      count++;
-      // }
+      if (modules.contains(grade.getModule())) {
+        totalScore += grade.getScore();
+        count++;
+      }
     }
     return totalScore / count;
   }
@@ -71,9 +71,9 @@ public class Student {
     }
 
     for (Grade grade : grades) {
-      // if (grade.getModule().equals(module)) {
-      return grade;
-      // }
+      if (grade.getModule().equals(module)) {
+        return grade;
+      }
     }
 
     throw new NoGradeAvailableException();
