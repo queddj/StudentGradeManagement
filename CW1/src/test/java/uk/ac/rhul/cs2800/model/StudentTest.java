@@ -1,13 +1,14 @@
 package uk.ac.rhul.cs2800.model;
 
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import uk.ac.rhul.cs2800.exception.NoGradeAvailableException;
 import uk.ac.rhul.cs2800.exception.NoRegistrationException;
+
 
 /**
  * StudentTest Class.
@@ -85,7 +86,7 @@ public class StudentTest {
 
   // Test 6: checks if average is working with grades of 50, 60, 70.
   @Test
-  public void testComputeAverage() throws NoRegistrationException {
+  public void testComputeAverage() throws NoRegistrationException, NoGradeAvailableException {
     studentTestValue.registerModule(moduleTestValue);
     studentTestValue.addGrade(moduleTestValue, grade1TestValue);
     studentTestValue.addGrade(moduleTestValue, grade2TestValue);
@@ -95,7 +96,8 @@ public class StudentTest {
 
   // Test 7: checks if grades are computed even if they are from different registered modules.
   @Test
-  public void testComputeAverageDifferentModules() throws NoRegistrationException {
+  public void testComputeAverageDifferentModules()
+      throws NoRegistrationException, NoGradeAvailableException {
     studentTestValue.registerModule(moduleTestValue);
     studentTestValue.registerModule(moduleTestUnregisteredValue);
     studentTestValue.addGrade(moduleTestValue, grade1TestValue);
