@@ -12,7 +12,7 @@ public class GradeTest {
   public void testGrade() {
     Module testModule = new Module("CS001", "Computer Science", true);
     Grade testGrade = new Grade(18, testModule);
-    assertEquals(85, testGrade.getScore(), "The grade is 75");
+    assertEquals(18, testGrade.getScore(), "The grade is 18");
     assertEquals(testModule, testGrade.getModule(), "Module is CS001");
   }
 }
