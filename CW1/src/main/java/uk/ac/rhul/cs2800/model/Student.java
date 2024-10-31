@@ -2,6 +2,7 @@ package uk.ac.rhul.cs2800.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import uk.ac.rhul.cs2800.exception.NoGradeAvailableException;
 import uk.ac.rhul.cs2800.exception.NoRegistrationException;
 
 /**
@@ -13,7 +14,7 @@ public class Student {
   private String lastName;
   private String username;
   private String email;
-  private List<Grade> grades;
+  List<Grade> grades;
   private List<Module> modules;
 
   /**
@@ -32,13 +33,24 @@ public class Student {
   /**
    * computeAverage Method.
    */
-  public Float computeAverage() {
-    return null;
+  public Float computeAverage() throws NoRegistrationException, NoGradeAvailableException {
+    if (modules.isEmpty()) {
+      throw new NoRegistrationException();
+    }
+    if (grades.isEmpty()) {
+      throw new NoGradeAvailableException();
+    }
+    float totalScore = 0;
+    int count = 0;
+    for (Grade grade : grades) {
+      totalScore += grade.getScore();
+      count++;
+    }
+    return totalScore / count;
   }
 
   /**
    * addGrade Method.
-   * 
    */
   public void addGrade(Module module, Grade grade) throws NoRegistrationException {
     if (modules.contains(module)) {
@@ -51,8 +63,16 @@ public class Student {
   /**
    * getGrade Method.
    */
-  public Grade getGrade(Module module) {
-    return null;
+  public Grade getGrade(Module module) throws NoRegistrationException, NoGradeAvailableException {
+    if (!modules.contains(module)) {
+      throw new NoRegistrationException();
+    }
+
+    for (Grade grade : grades) {
+      return grade;
+    }
+
+    throw new NoGradeAvailableException();
   }
 
   /**

@@ -1,10 +1,9 @@
 package uk.ac.rhul.cs2800.exception;
 
 /**
- * NoGradeAvailableException class.
+ * NoGradeAvailablException class.
  */
 public class NoGradeAvailableException extends Exception {
-
   /**
    * Constructor for NoGradeAvailableException with default message.
    */
