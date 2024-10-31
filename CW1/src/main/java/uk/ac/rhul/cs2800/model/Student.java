@@ -31,6 +31,51 @@ public class Student {
   }
 
   /**
+   * Getter for id.
+   *
+   * @return the id of the student.
+   */
+  public long getId() {
+    return id;
+  }
+
+  /**
+   * Getter for firstName.
+   *
+   * @return the first name of the student.
+   */
+  public String getFirstName() {
+    return firstName;
+  }
+
+  /**
+   * Getter for lastName.
+   *
+   * @return the last name of the student.
+   */
+  public String getLaseName() {
+    return lastName;
+  }
+
+  /**
+   * Getter for username.
+   *
+   * @return the username of the student.
+   */
+  public String getUsername() {
+    return username;
+  }
+
+  /**
+   * Getter for email.
+   *
+   * @return the email of the student.
+   */
+  public String getEmail() {
+    return email;
+  }
+
+  /**
    * Computes the average of the grades.
    *
    * @return the average grade as a Float.
