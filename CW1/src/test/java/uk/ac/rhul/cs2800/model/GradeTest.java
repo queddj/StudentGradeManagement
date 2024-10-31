@@ -5,14 +5,15 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 
 /**
- * GradeTest Class.
+ * GradeTest Class. Tests if getters are working.
  */
 public class GradeTest {
   @Test
   public void testGrade() {
     Module testModule = new Module("CS001", "Computer Science", true);
-    Grade testGrade = new Grade(18, testModule);
-    assertEquals(18, testGrade.getScore(), "The grade is 18");
-    assertEquals(testModule, testGrade.getModule(), "Module is CS001");
+    Grade gradeTest = new Grade(50, testModule);
+    assertEquals(testModule, gradeTest.getModule(), "CS001");
+    assertEquals(50, gradeTest.getScore(), "The grade is 50");
   }
+
 }

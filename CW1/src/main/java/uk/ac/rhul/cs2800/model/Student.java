@@ -31,7 +31,56 @@ public class Student {
   }
 
   /**
-   * computeAverage Method.
+   * Getter for id.
+   *
+   * @return the id of the student.
+   */
+  public long getId() {
+    return id;
+  }
+
+  /**
+   * Getter for firstName.
+   *
+   * @return the first name of the student.
+   */
+  public String getFirstName() {
+    return firstName;
+  }
+
+  /**
+   * Getter for lastName.
+   *
+   * @return the last name of the student.
+   */
+  public String getLastName() {
+    return lastName;
+  }
+
+  /**
+   * Getter for username.
+   *
+   * @return the username of the student.
+   */
+  public String getUsername() {
+    return username;
+  }
+
+  /**
+   * Getter for email.
+   *
+   * @return the email of the student.
+   */
+  public String getEmail() {
+    return email;
+  }
+
+  /**
+   * Computes the average of the grades.
+   *
+   * @return the average grade as a Float.
+   * @throws NoRegistrationException if no modules are registered.
+   * @throws NoGradeAvailableException if there are no grades available.
    */
   public Float computeAverage() throws NoRegistrationException, NoGradeAvailableException {
     if (modules.isEmpty()) {
@@ -50,7 +99,11 @@ public class Student {
   }
 
   /**
-   * addGrade Method.
+   * Adds grade for registered module.
+   *
+   * @param module The module where grade is added to.
+   * @param grade The grade to be added.
+   * @throws NoRegistrationException if no modules are registered. >>>>>>> CW1
    */
   public void addGrade(Module module, Grade grade) throws NoRegistrationException {
     if (modules.contains(module)) {
@@ -61,7 +114,12 @@ public class Student {
   }
 
   /**
-   * getGrade Method.
+   * Gets the grade for a specified module.
+   *
+   * @param module The module where grade is taken from
+   * @return grade for the module
+   * @throws NoRegistrationException if no modules are registered.
+   * @throws NoGradeAvailableException if there are no grades available.
    */
   public Grade getGrade(Module module) throws NoRegistrationException, NoGradeAvailableException {
     if (!modules.contains(module)) {
@@ -76,9 +134,11 @@ public class Student {
   }
 
   /**
-   * registerModule Method.
+   * Registers the module.
+   *
+   * @param module The module to be registered.
    */
-  public void registerModule(Module mod) {
-    modules.add(mod);
+  public void registerModule(Module module) {
+    modules.add(module);
   }
 }
