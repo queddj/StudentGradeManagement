@@ -11,7 +11,7 @@ import uk.ac.rhul.cs2800.exception.NoRegistrationException;
 
 
 /**
- * StudentTest Class.
+ * StudentTest Class - tests the methods in the Student Class addGrade, getGrade, computeAverage.
  */
 public class StudentTest {
   private Student studentTestValue;

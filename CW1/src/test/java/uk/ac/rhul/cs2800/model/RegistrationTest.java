@@ -5,7 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 
 /**
- * RegsitrationTest Class.
+ * RegsitrationTest Class. Tests if modules and students are registered correctly, and the getters
+ * for each work.
  */
 public class RegistrationTest {
   @Test

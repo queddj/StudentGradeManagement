@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 
 /**
- * ModuleTest Class.
+ * ModuleTest Class. Tests if modules are initialised correctly and the getters for each work.
  */
 public class ModuleTest {
   @Test
