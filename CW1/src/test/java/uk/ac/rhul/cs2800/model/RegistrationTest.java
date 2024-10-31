@@ -14,6 +14,6 @@ public class RegistrationTest {
     Module testModule = new Module("CS001", "Computer Science", true);
     Registration testRegistration = new Registration(testStudent, testModule);
     assertEquals(testStudent, testRegistration.getStudent(), "Student");
-    assertEquals(testModule, testRegistration.getModule(), "Module");
+    assertEquals(testModule, testRegistration.getModule(), "CS001");
   }
 }
