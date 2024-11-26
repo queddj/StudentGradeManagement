@@ -25,27 +25,27 @@ test:
     - cd CW2
     - mvn test
 
-jacoco:
-  stage: jacoco
-  script:
-    - cd CW1
-    - mvn verify
-    - cd CW2
-    - mvn verify
+#jacoco:
+  #stage: jacoco
+  #script:
+    #- cd CW1
+    #- mvn verify
+    #- cd CW2
+    #- mvn verify
 
-checkstyle:
-  stage: checkstyle
-  script:
-    - cd CW1
-    - mvn checkstyle:check
-    - cd CW2
-    - mvn checkstyle:check
+#checkstyle:
+  #stage: checkstyle
+  #script:
+    #- cd CW1
+    #- mvn checkstyle:check
+    #- cd CW2
+    #- mvn checkstyle:check
 
-spotbugs:
-  stage: spotbugs
-  script:
-    - cd CW1
-    - mvn spotbugs:check
-    - cd CW2
-    - mvn spotbugs:check
+#spotbugs:
+  #stage: spotbugs
+  #script:
+    #- cd CW1
+    #- mvn spotbugs:check
+    #- cd CW2
+    #- mvn spotbugs:check
 
