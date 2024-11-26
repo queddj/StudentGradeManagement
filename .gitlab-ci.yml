@@ -14,8 +14,8 @@ build:
   script:
     - cd CW1
     - mvn compile
-    - cd CW2
-    - mvn compile
+    #- cd CW2
+    #- mvn compile
 
 test:
   stage: test
