@@ -1,0 +1,144 @@
+package uk.ac.rhul.cs2800.model;
+
+import java.util.ArrayList;
+import java.util.List;
+import uk.ac.rhul.cs2800.exception.NoGradeAvailableException;
+import uk.ac.rhul.cs2800.exception.NoRegistrationException;
+
+/**
+ * Student Class which stores the details of the student.
+ */
+public class Student {
+  private long id;
+  private String firstName;
+  private String lastName;
+  private String username;
+  private String email;
+  List<Grade> grades;
+  private List<Module> modules;
+
+  /**
+   * Constructor for Student Class.
+   */
+  public Student(long id, String firstName, String lastName, String username, String email) {
+    this.id = id;
+    this.firstName = firstName;
+    this.lastName = lastName;
+    this.username = username;
+    this.email = email;
+    this.grades = new ArrayList<>();
+    this.modules = new ArrayList<>();
+  }
+
+  /**
+   * Getter for id.
+   *
+   * @return the id of the student.
+   */
+  public long getId() {
+    return id;
+  }
+
+  /**
+   * Getter for firstName.
+   *
+   * @return the first name of the student.
+   */
+  public String getFirstName() {
+    return firstName;
+  }
+
+  /**
+   * Getter for lastName.
+   *
+   * @return the last name of the student.
+   */
+  public String getLastName() {
+    return lastName;
+  }
+
+  /**
+   * Getter for username.
+   *
+   * @return the username of the student.
+   */
+  public String getUsername() {
+    return username;
+  }
+
+  /**
+   * Getter for email.
+   *
+   * @return the email of the student.
+   */
+  public String getEmail() {
+    return email;
+  }
+
+  /**
+   * Computes the average of the grades.
+   *
+   * @return the average grade as a Float.
+   * @throws NoRegistrationException if no modules are registered.
+   * @throws NoGradeAvailableException if there are no grades available.
+   */
+  public Float computeAverage() throws NoRegistrationException, NoGradeAvailableException {
+    if (modules.isEmpty()) {
+      throw new NoRegistrationException();
+    }
+    if (grades.isEmpty()) {
+      throw new NoGradeAvailableException();
+    }
+    float totalScore = 0;
+    int count = 0;
+    for (Grade grade : grades) {
+      totalScore += grade.getScore();
+      count++;
+    }
+    return totalScore / count;
+  }
+
+  /**
+   * Adds grade for registered module.
+   *
+   * @param module The module where grade is added to.
+   * @param grade The grade to be added.
+   * @throws NoRegistrationException if no modules are registered. >>>>>>> CW1
+   */
+  public void addGrade(Module module, Grade grade) throws NoRegistrationException {
+    if (modules.contains(module)) {
+      grades.add(grade);
+    } else {
+      throw new NoRegistrationException();
+    }
+  }
+
+  /**
+   * Gets the grade for a specified module.
+   *
+   * @param module The module where grade is taken from
+   * @return grade for the module
+   * @throws NoRegistrationException if no modules are registered.
+   * @throws NoGradeAvailableException if there are no grades available.
+   */
+  public Grade getGrade(Module module) throws NoRegistrationException, NoGradeAvailableException {
+    if (!modules.contains(module)) {
+      throw new NoRegistrationException();
+    }
+
+    for (Grade grade : grades) {
+      return grade;
+    }
+
+    throw new NoGradeAvailableException();
+  }
+
+  /**
+   * Registers the module.
+   *
+   * @param module The module to be registered.
+   */
+  public void registerModule(Module module) {
+    modules.add(module);
+  }
+}
