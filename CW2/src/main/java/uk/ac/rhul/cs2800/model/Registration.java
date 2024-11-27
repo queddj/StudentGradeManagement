@@ -1,10 +1,31 @@
 package uk.ac.rhul.cs2800.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import org.springframework.data.annotation.Id;
+
+
+
 /**
  * Registration class which handles the registration of student along with their module.
  */
+@Entity
 public class Registration {
+  @Id
+  @GeneratedValue
+  Long id;
+
+  @ManyToOne
+  @JoinColumn(name = "student_id")
+
   private Student student;
+
+
+  @ManyToOne
+  @JoinColumn(name = "module_code")
+
   private Module module;
 
   /**
