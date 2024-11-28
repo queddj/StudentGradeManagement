@@ -67,10 +67,15 @@ public class Module {
     return mnc;
   }
 
-  /*
-   * Getter for grade
-   */
-  // public Grade getGrade() {
-  // return grade;
-  // }
+  public void setCode(String code) {
+    this.code = code;
+  }
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
+  public void setMnc(boolean mnc) {
+    this.mnc = mnc;
+  }
 }

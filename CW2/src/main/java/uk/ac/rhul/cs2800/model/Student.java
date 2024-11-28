@@ -4,7 +4,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.Transient;
 import java.util.ArrayList;
 import java.util.List;
 import uk.ac.rhul.cs2800.exception.NoGradeAvailableException;
@@ -17,25 +16,25 @@ import uk.ac.rhul.cs2800.exception.NoRegistrationException;
 public class Student {
   @Id
   @GeneratedValue
-  private long id;
+  private Long id;
   private String firstName;
   private String lastName;
   private String username;
   private String email;
   @OneToMany(mappedBy = "student")
   List<Grade> grades;
-  @Transient
+  @OneToMany
   private List<Module> modules;
 
   /**
-   * Default constructor for springboot.
+   * Default constructor for spring-boot.
    */
   public Student() {}
 
   /**
    * Constructor for Student Class.
    */
-  public Student(long id, String firstName, String lastName, String username, String email) {
+  public Student(Long id, String firstName, String lastName, String username, String email) {
     this.id = id;
     this.firstName = firstName;
     this.lastName = lastName;
@@ -50,27 +49,35 @@ public class Student {
    *
    * @return the id of the student.
    */
-  // public long getId() {
-  // return id;
-  // }
+  public Long getId() {
+    return id;
+  }
 
   /*
    * Getter for firstName.
    *
    * @return the first name of the student.
    */
-  // public String getFirstName() {
-  // return firstName;
-  // }
+  public String getFirstName() {
+    return firstName;
+  }
+
+  public void setFirstName(String firstName) {
+    this.firstName = firstName;
+  }
 
   /*
    * Getter for lastName.
    *
    * @return the last name of the student.
    */
-  // public String getLastName() {
-  // return lastName;
-  // }
+  public String getLastName() {
+    return lastName;
+  }
+
+  public void setLastName(String lastName) {
+    this.lastName = lastName;
+  }
 
   /**
    * Getter for username.
@@ -81,14 +88,22 @@ public class Student {
     return username;
   }
 
+  public void setUsername(String username) {
+    this.username = username;
+  }
+
   /*
    * Getter for email.
    *
    * @return the email of the student.
    */
-  // public String getEmail() {
-  // return email;
-  // }
+  public String getEmail() {
+    return email;
+  }
+
+  public void setEmail(String email) {
+    this.email = email;
+  }
 
   /**
    * Computes the average of the grades.

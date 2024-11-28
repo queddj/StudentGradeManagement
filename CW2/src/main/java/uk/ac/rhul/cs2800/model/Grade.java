@@ -18,14 +18,14 @@ public class Grade {
   @GeneratedValue
   private Long id;
 
-  private int score;
+  private Integer score;
 
   @ManyToOne
-  @JoinColumn(name = "student_id", nullable = false)
+  @JoinColumn(name = "student_id")
   private Student student;
 
   @OneToOne
-  @JoinColumn(name = "module_code", nullable = false)
+  @JoinColumn(name = "module_code")
   private Module module;
 
   /**
@@ -39,7 +39,7 @@ public class Grade {
    * @param score The actual grade.
    * @param module The module of that grade.
    */
-  public Grade(int score, Module module, Student student) {
+  public Grade(Integer score, Module module, Student student) {
     this.score = score;
     this.module = module;
     this.student = student;
@@ -50,7 +50,7 @@ public class Grade {
    *
    * @return the grade
    */
-  public int getScore() {
+  public Integer getScore() {
     return score;
   }
 
@@ -63,11 +63,30 @@ public class Grade {
     return module;
   }
 
+  /**
+   * Setter for module.
+   */
+  public void setModule(Module module) {
+    this.module = module;
+  }
+
   /*
    * Getter for student.
    * 
    */
   public Student getStudent() {
     return student;
+  }
+
+  public void setStudent(Student student) {
+    this.student = student;
+  }
+
+  public void setScore(Integer score) {
+    this.score = score;
+  }
+
+  public Long getId() {
+    return id;
   }
 }

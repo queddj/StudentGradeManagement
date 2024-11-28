@@ -26,7 +26,7 @@ public class StudentTest {
    */
   @BeforeEach
   public void testVariables() {
-    studentTestValue = new Student(1, "David", "John", "djohn", "djohn@hotmail.com");
+    studentTestValue = new Student(1L, "David", "John", "djohn", "djohn@hotmail.com");
     moduleTestValue = new Module("CS001", "Computer Science", true);
     moduleTestUnregisteredValue = new Module("CS999", "Software", true);
     grade1TestValue = new Grade(50, moduleTestValue, studentTestValue);
