@@ -2,9 +2,10 @@ package uk.ac.rhul.cs2800.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import org.springframework.data.annotation.Id;
+import jakarta.persistence.OneToOne;
 
 
 
@@ -20,12 +21,17 @@ public class Grade {
   private int score;
 
   @ManyToOne
-  @JoinColumn(name = "student_id")
+  @JoinColumn(name = "student_id", nullable = false)
   private Student student;
 
-  @ManyToOne
-  @JoinColumn(name = "module_code")
+  @OneToOne
+  @JoinColumn(name = "module_code", nullable = false)
   private Module module;
+
+  /**
+   * Default constructor for spring boot.
+   */
+  public Grade() {}
 
   /**
    * Constructor for the Grade Class.
@@ -57,10 +63,9 @@ public class Grade {
     return module;
   }
 
-  /**
-   * Getter for student
+  /*
+   * Getter for student.
    * 
-   * @return the name of the student of that grade.
    */
   public Student getStudent() {
     return student;

@@ -1,14 +1,30 @@
 package uk.ac.rhul.cs2800.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+// import jakarta.persistence.JoinColumn;
+// import jakarta.persistence.OneToOne;
+
 /**
  * Module class which stores the code and name of a module and whether it is mandatory
  * non-condonable.
  */
+@Entity
 public class Module {
-
+  @Id
   private String code;
   private String name;
   private boolean mnc;
+
+  // @OneToMany(mappedBy = "module")
+  // @JoinColumn(name = "module")
+  // private Grade grade;
+
+  /**
+   * Default constructor for springboot.
+   * 
+   */
+  public Module() {}
 
   /**
    * Constructor for the Module Class.
@@ -17,6 +33,7 @@ public class Module {
    * @param name The name of the module.
    * @param mnc Checks if the module is mandatory non-condonable.
    */
+
   public Module(String code, String name, boolean mnc) {
     this.code = code;
     this.name = name;
@@ -49,4 +66,11 @@ public class Module {
   public boolean getMnc() {
     return mnc;
   }
+
+  /*
+   * Getter for grade
+   */
+  // public Grade getGrade() {
+  // return grade;
+  // }
 }

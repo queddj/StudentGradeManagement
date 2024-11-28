@@ -2,9 +2,9 @@ package uk.ac.rhul.cs2800.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import org.springframework.data.annotation.Id;
 
 
 
@@ -15,7 +15,7 @@ import org.springframework.data.annotation.Id;
 public class Registration {
   @Id
   @GeneratedValue
-  Long id;
+  private Long id;
 
   @ManyToOne
   @JoinColumn(name = "student_id")
@@ -27,6 +27,11 @@ public class Registration {
   @JoinColumn(name = "module_code")
 
   private Module module;
+
+  /**
+   * Default constructor for springboot.
+   */
+  public Registration() {}
 
   /**
    * Constructor for the Registration Class.

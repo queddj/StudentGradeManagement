@@ -29,9 +29,9 @@ public class StudentTest {
     studentTestValue = new Student(1, "David", "John", "djohn", "djohn@hotmail.com");
     moduleTestValue = new Module("CS001", "Computer Science", true);
     moduleTestUnregisteredValue = new Module("CS999", "Software", true);
-    grade1TestValue = new Grade(50, moduleTestValue);
-    grade2TestValue = new Grade(60, moduleTestValue);
-    grade3TestValue = new Grade(70, moduleTestValue);
+    grade1TestValue = new Grade(50, moduleTestValue, studentTestValue);
+    grade2TestValue = new Grade(60, moduleTestValue, studentTestValue);
+    grade3TestValue = new Grade(70, moduleTestValue, studentTestValue);
   }
 
   // Test 1: check that addGrade adds the correct Grade to a registered Module.

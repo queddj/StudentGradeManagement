@@ -1,5 +1,10 @@
 package uk.ac.rhul.cs2800.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Transient;
 import java.util.ArrayList;
 import java.util.List;
 import uk.ac.rhul.cs2800.exception.NoGradeAvailableException;
@@ -8,14 +13,24 @@ import uk.ac.rhul.cs2800.exception.NoRegistrationException;
 /**
  * Student Class which stores the details of the student.
  */
+@Entity
 public class Student {
+  @Id
+  @GeneratedValue
   private long id;
   private String firstName;
   private String lastName;
   private String username;
   private String email;
+  @OneToMany(mappedBy = "student")
   List<Grade> grades;
+  @Transient
   private List<Module> modules;
+
+  /**
+   * Default constructor for springboot.
+   */
+  public Student() {}
 
   /**
    * Constructor for Student Class.
@@ -30,32 +45,32 @@ public class Student {
     this.modules = new ArrayList<>();
   }
 
-  /**
+  /*
    * Getter for id.
    *
    * @return the id of the student.
    */
-  public long getId() {
-    return id;
-  }
+  // public long getId() {
+  // return id;
+  // }
 
-  /**
+  /*
    * Getter for firstName.
    *
    * @return the first name of the student.
    */
-  public String getFirstName() {
-    return firstName;
-  }
+  // public String getFirstName() {
+  // return firstName;
+  // }
 
-  /**
+  /*
    * Getter for lastName.
    *
    * @return the last name of the student.
    */
-  public String getLastName() {
-    return lastName;
-  }
+  // public String getLastName() {
+  // return lastName;
+  // }
 
   /**
    * Getter for username.
@@ -66,14 +81,14 @@ public class Student {
     return username;
   }
 
-  /**
+  /*
    * Getter for email.
    *
    * @return the email of the student.
    */
-  public String getEmail() {
-    return email;
-  }
+  // public String getEmail() {
+  // return email;
+  // }
 
   /**
    * Computes the average of the grades.

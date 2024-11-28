@@ -1,5 +1,11 @@
 package uk.ac.rhul.cs2800.repository;
 
-public class GradeRepository {
+import org.springframework.data.repository.CrudRepository;
+import uk.ac.rhul.cs2800.model.Grade;
+
+/**
+ * GradeRepository CRUD.
+ */
+public interface GradeRepository extends CrudRepository<Grade, Long> {
 
 }
