@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 public class RegistrationTest {
   @Test
   public void testRegistration() {
-    Student testStudent = new Student(1, "David", "John", "djohn", "djohn@hotmail.com");
+    Student testStudent = new Student(1L, "David", "John", "djohn", "djohn@hotmail.com");
     Module testModule = new Module("CS001", "Computer Science", true);
     Registration testRegistration = new Registration(testStudent, testModule);
     assertEquals(testStudent, testRegistration.getStudent(), "Student");

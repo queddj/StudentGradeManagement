@@ -4,7 +4,7 @@ import org.springframework.data.repository.CrudRepository;
 import uk.ac.rhul.cs2800.model.Module;
 
 /**
- * GradeRepository CRUD.
+ * ModuleRepository CRUD.
  */
 public interface ModuleRepository extends CrudRepository<Module, String> {
 

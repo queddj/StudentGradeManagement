@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 public class GradeTest {
   @Test
   public void testGrade() {
-    Student studentTestValue = new Student(1, "David", "John", "djohn", "djohn@hotmail.com");
+    Student studentTestValue = new Student(1L, "David", "John", "djohn", "djohn@hotmail.com");
     Module testModule = new Module("CS001", "Computer Science", true);
     Grade gradeTest = new Grade(50, testModule, studentTestValue);
     assertEquals(testModule, gradeTest.getModule(), "CS001");
