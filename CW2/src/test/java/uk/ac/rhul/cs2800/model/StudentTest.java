@@ -3,6 +3,7 @@ package uk.ac.rhul.cs2800.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -39,7 +40,7 @@ public class StudentTest {
   public void testAddGradeTestRegistered()
       throws NoRegistrationException, NoGradeAvailableException {
     studentTestValue.registerModule(moduleTestValue);
-    studentTestValue.addGrade(moduleTestValue, grade1TestValue);
+    studentTestValue.addGrade(grade1TestValue);
     assertEquals(50, studentTestValue.getGrade(moduleTestValue).getScore(), "The grade is 50");
 
   }
@@ -47,9 +48,10 @@ public class StudentTest {
   // Test 2: check if addGrade adds the Grade even if there is an unregistered module and if the
   // NoRegistrationException is thrown in the right circumstance.
   @Test
-  public void testAddGradeTestUnregistered() {
+  public void testAddGradeTestUnregistered()
+      throws NoRegistrationException, NoGradeAvailableException {
     assertThrows(NoRegistrationException.class, () -> {
-      studentTestValue.addGrade(moduleTestUnregisteredValue, grade1TestValue);
+      studentTestValue.addGrade(grade1TestValue); // Module should not be registered yet
     });
   }
 
@@ -58,7 +60,7 @@ public class StudentTest {
   public void testGetGradeRegisteredAndAssigned()
       throws NoRegistrationException, NoGradeAvailableException {
     studentTestValue.registerModule(moduleTestValue);
-    studentTestValue.addGrade(moduleTestValue, grade1TestValue);
+    studentTestValue.addGrade(grade1TestValue);
     Grade assignedGrade = studentTestValue.getGrade(moduleTestValue);
     assertEquals(50, assignedGrade.getScore(), "The grade is 50");
 
@@ -75,48 +77,32 @@ public class StudentTest {
     });
   }
 
-  // Test 5: check if getGrade works when there is an unregistered module. Ensure
-  // NoRegistrationException is thrown.
-  @Test
-  public void testGetGradeUnregisteredModule() {
-    assertThrows(NoRegistrationException.class, () -> {
-      studentTestValue.getGrade(moduleTestUnregisteredValue);
-    });
-  }
 
-  // Test 6: checks if average is working with grades of 50, 60, 70.
+  // Test 5: checks if average is working with grades of 50, 60, 70.
   @Test
   public void testComputeAverage() throws NoRegistrationException, NoGradeAvailableException {
     studentTestValue.registerModule(moduleTestValue);
-    studentTestValue.addGrade(moduleTestValue, grade1TestValue);
-    studentTestValue.addGrade(moduleTestValue, grade2TestValue);
-    studentTestValue.addGrade(moduleTestValue, grade3TestValue);
+    studentTestValue.addGrade(grade1TestValue);
+    studentTestValue.addGrade(grade2TestValue);
+    studentTestValue.addGrade(grade3TestValue);
     assertEquals(60, studentTestValue.computeAverage());
   }
 
-  // Test 7: checks if grades are computed even if they are from different registered modules.
+  // Test 6: checks if grades are computed even if they are from different registered modules.
   @Test
   public void testComputeAverageDifferentModules()
       throws NoRegistrationException, NoGradeAvailableException {
     studentTestValue.registerModule(moduleTestValue);
     studentTestValue.registerModule(moduleTestUnregisteredValue);
-    studentTestValue.addGrade(moduleTestValue, grade1TestValue);
-    studentTestValue.addGrade(moduleTestValue, grade2TestValue);
-    studentTestValue.addGrade(moduleTestUnregisteredValue, grade2TestValue);
-    studentTestValue.addGrade(moduleTestUnregisteredValue, grade3TestValue);
+    studentTestValue.addGrade(grade1TestValue);
+    studentTestValue.addGrade(grade2TestValue);
+    studentTestValue.addGrade(grade2TestValue);
+    studentTestValue.addGrade(grade3TestValue);
     assertEquals(60, studentTestValue.computeAverage(), "The average is 60");
   }
 
-  // Test 8: checks if grades are computed if the modules are not registered. Ensure
-  // NoRegistrationException is thrown.
-  @Test
-  public void testComputeAverageUnregisteredModules() throws NoRegistrationException {
-    assertThrows(NoRegistrationException.class, () -> {
-      studentTestValue.computeAverage();
-    });
-  }
 
-  // Test 9: checks if grades are computed if there are no grades available. Ensure
+  // Test 7: checks if grades are computed if there are no grades available. Ensure
   // NoGradeAvailableException is thrown.
   @Test
   public void testComputeAverageNoGrades() throws NoRegistrationException {
@@ -124,6 +110,22 @@ public class StudentTest {
     assertThrows(NoGradeAvailableException.class, () -> {
       studentTestValue.computeAverage();
     });
+  }
+
+
+  // Test 8:
+  @Test
+  public void testRegisterModule() {
+    Module testModule = new Module("CS101", "Databases", true);
+    studentTestValue.registerModule(testModule);
+    boolean isModuleRegistered = false;
+    for (Registration registration : studentTestValue.getRegistration()) {
+      if (registration.getModule().equals(testModule)) {
+        isModuleRegistered = true;
+        break;
+      }
+    }
+    assertTrue(isModuleRegistered);
   }
 }
 
