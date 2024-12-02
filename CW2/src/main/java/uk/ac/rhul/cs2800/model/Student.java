@@ -23,8 +23,8 @@ public class Student {
   private String email;
   @OneToMany(mappedBy = "student")
   List<Grade> grades;
-  @OneToMany
-  private List<Module> modules;
+  @OneToMany(mappedBy = "student")
+  private List<Registration> registrations;
 
   /**
    * Default constructor for spring-boot.
@@ -41,7 +41,7 @@ public class Student {
     this.username = username;
     this.email = email;
     this.grades = new ArrayList<>();
-    this.modules = new ArrayList<>();
+    this.registrations = new ArrayList<>();
   }
 
   /*
@@ -88,6 +88,10 @@ public class Student {
     return username;
   }
 
+  /**
+   * Setter for username.
+   * 
+   */
   public void setUsername(String username) {
     this.username = username;
   }
@@ -105,63 +109,93 @@ public class Student {
     this.email = email;
   }
 
-  /**
-   * Computes the average of the grades.
-   *
-   * @return the average grade as a Float.
-   * @throws NoRegistrationException if no modules are registered.
-   * @throws NoGradeAvailableException if there are no grades available.
-   */
-  public Float computeAverage() throws NoRegistrationException, NoGradeAvailableException {
-    if (modules.isEmpty()) {
-      throw new NoRegistrationException();
-    }
-    if (grades.isEmpty()) {
-      throw new NoGradeAvailableException();
-    }
-    float totalScore = 0;
-    int count = 0;
-    for (Grade grade : grades) {
-      totalScore += grade.getScore();
-      count++;
-    }
-    return totalScore / count;
-  }
-
-  /**
-   * Adds grade for registered module.
-   *
-   * @param module The module where grade is added to.
-   * @param grade The grade to be added.
-   * @throws NoRegistrationException if no modules are registered. >>>>>>> CW1
-   */
-  public void addGrade(Module module, Grade grade) throws NoRegistrationException {
-    if (modules.contains(module)) {
-      grades.add(grade);
-    } else {
-      throw new NoRegistrationException();
-    }
-  }
+  /// **
+  // * Getter for grades.
+  // */
+  // public List<Grade> getGrade() {
+  // return grades;
+  // }
 
   /**
    * Gets the grade for a specified module.
    *
    * @param module The module where grade is taken from
    * @return grade for the module
-   * @throws NoRegistrationException if no modules are registered.
    * @throws NoGradeAvailableException if there are no grades available.
    */
-  public Grade getGrade(Module module) throws NoRegistrationException, NoGradeAvailableException {
-    if (!modules.contains(module)) {
+  public Grade getGrade(Module module) throws NoGradeAvailableException {
+    for (Grade grade : grades) {
+      // if (grade.getModule().equals(module)) {
+      return grade;
+      // }
+    }
+    throw new NoGradeAvailableException();
+  }
+
+  /// **
+  // * Setter for grades.
+  // */
+  // public void setGrades(List<Grade> grades) {
+  // this.grades = grades;
+  // }
+
+
+
+  /**
+   * Getter for Registrations.
+   */
+  public List<Registration> getRegistration() {
+    return registrations;
+  }
+
+  /**
+   * Setter for Registrations.
+   */
+  public void setRegistration(List<Registration> registrations) {
+    this.registrations = registrations;
+  }
+
+  /**
+   * Computes the average of the grades.
+   *
+   * @return the average grade as a Float.
+   * @throws NoGradeAvailableException if there are no grades available.
+   */
+  public Float computeAverage() throws NoGradeAvailableException {
+    if (grades.isEmpty()) {
+      throw new NoGradeAvailableException();
+    }
+    float totalScore = 0;
+    for (Grade grade : grades) {
+      totalScore += grade.getScore();
+    }
+    return totalScore / grades.size();
+  }
+
+  /**
+   * Adds grade for registered module.
+   *
+   * @param grade The grade to be added.
+   * @throws NoRegistrationException if no modules are registered. >>>>>>> CW1
+   */
+  public void addGrade(Grade grade) throws NoRegistrationException {
+    Module module = grade.getModule();
+    boolean isRegistered = false;
+    for (Registration registration : registrations) {
+      if (registration.getModule().equals(module)) {
+        isRegistered = true;
+        break;
+      }
+    }
+
+    if (isRegistered) {
+      grades.add(grade);
+    } else {
       throw new NoRegistrationException();
     }
 
-    for (Grade grade : grades) {
-      return grade;
-    }
-
-    throw new NoGradeAvailableException();
   }
+
 
   /**
    * Registers the module.
@@ -169,6 +203,6 @@ public class Student {
    * @param module The module to be registered.
    */
   public void registerModule(Module module) {
-    modules.add(module);
+    registrations.add(new Registration(this, module));
   }
 }
