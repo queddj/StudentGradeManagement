@@ -46,6 +46,10 @@ public class GradeControllerTest {
 
   Module module;
 
+  /**
+   * Sets up a student and module before each test.
+   */
+
   @BeforeEach
   void beforeEach() {
     student = new Student();
@@ -61,6 +65,11 @@ public class GradeControllerTest {
     module = moduleRepository.save(module);
   }
 
+
+  /**
+   * Test method for adding a grade to a student. Verifies that the grade is correctly added and the
+   * response is as expected.
+   */
   @Test
   void addGradeTest() throws JsonProcessingException, Exception {
     Map<String, String> params = new HashMap<>();

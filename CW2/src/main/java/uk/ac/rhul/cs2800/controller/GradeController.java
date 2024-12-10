@@ -22,9 +22,13 @@ public class GradeController {
   private final ModuleRepository moduleRepository;
 
   /**
-   * Constructor initialises gradeRepository and studentRepository.
+   * Constructor initialises repositories for Grade, Student, and Module.
+   *
+   * @param gradeRepository repository for Grade entity
+   * @param studentRepository repository for Student entity
+   * @param moduleRepository repository for Module entity
    */
-  public GradeController(GradeRepository gradeRepository, StudentRepository studentRepository,
+  GradeController(GradeRepository gradeRepository, StudentRepository studentRepository,
       ModuleRepository moduleRepository) {
     this.gradeRepository = gradeRepository;
     this.studentRepository = studentRepository;
@@ -33,7 +37,10 @@ public class GradeController {
   }
 
   /**
-   * ResponseEntity method.
+   * Handles adding a new grade for a student in a specific module.
+   *
+   * @param params contains student_id, module_code, and score for the grade
+   * @return ResponseEntity with the saved Grade object
    */
   @PostMapping(value = "/grades/addGrade")
   public ResponseEntity<Grade> addGrade(@RequestBody HashMap<String, String> params) {

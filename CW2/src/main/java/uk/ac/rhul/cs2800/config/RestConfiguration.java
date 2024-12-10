@@ -10,12 +10,18 @@ import uk.ac.rhul.cs2800.model.Module;
 import uk.ac.rhul.cs2800.model.Student;
 
 /**
- * Configuration class to include the id of objects. since SPring does not reveal the identifier of
+ * Configuration class to include the id of objects. since Spring does not reveal the identifier of
  * each object over REST.
  */
 @Configuration
 public class RestConfiguration implements RepositoryRestConfigurer {
 
+  /**
+   * Configures the repository.
+   *
+   * @param config RepositoryRestConfiguration to configure REST endpoints
+   * @param cors CorsRegistry to configure CORS mappings
+   */
   @Override
   public void configureRepositoryRestConfiguration(RepositoryRestConfiguration config,
       CorsRegistry cors) {

@@ -1,7 +1,8 @@
 package uk.ac.rhul.cs2800.exception;
 
 /**
- * NoGradeAvailablException class.
+ * NoGradeAvailablException class: Exception thrown when no grade is available for the requested
+ * module.
  */
 public class NoGradeAvailableException extends Exception {
   /**
