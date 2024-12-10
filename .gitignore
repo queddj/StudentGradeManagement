@@ -147,4 +147,17 @@ buildNumber.properties
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
 
+### Ignore Maven Wrapper ###
+.mvn/wrapper/
+
+### Ignore Git Attributes ###
+.gitattributes
+
+### Ignore Maven Wrapper Scripts ###
+mvnw
+mvnw.cmd
+
+### Ignore .gitignore itself ###
+.gitignore
+
 # End of https://www.toptal.com/developers/gitignore/api/eclipse,java,maven,macos
