@@ -38,6 +38,7 @@ public class Grade {
    *
    * @param score The actual grade.
    * @param module The module of that grade.
+   * @param student The student who received the grade.
    */
   public Grade(Integer score, Module module, Student student) {
     this.score = score;
@@ -65,27 +66,45 @@ public class Grade {
 
   /**
    * Setter for module.
+   *
+   * @param module The module to be set
    */
   public void setModule(Module module) {
     this.module = module;
   }
 
-  /*
+  /**
    * Getter for student.
-   * 
+   *
+   * @return the student associated with the grade
    */
   public Student getStudent() {
     return student;
   }
 
+  /**
+   * Setter for student.
+   *
+   * @param student the student to set
+   */
   public void setStudent(Student student) {
     this.student = student;
   }
 
+  /**
+   * Setter for score.
+   *
+   * @param score the score to set
+   */
   public void setScore(Integer score) {
     this.score = score;
   }
 
+  /**
+   * Getter for Id.
+   *
+   * @return the grade ID
+   */
   public Long getId() {
     return id;
   }

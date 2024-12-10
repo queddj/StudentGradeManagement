@@ -31,10 +31,17 @@ public class Student {
    */
   public Student() {}
 
+
   /**
-   * Constructor for Student Class.
+   * Constructor to initialise a student with their details.
+   *
+   * @param id The unique ID of the student.
+   * @param firstName The student's first name.
+   * @param lastName The student's last name.
+   * @param username The student's username.
+   * @param email The student's email address.
    */
-  public Student(Long id, String firstName, String lastName, String username, String email) {
+  Student(Long id, String firstName, String lastName, String username, String email) {
     this.id = id;
     this.firstName = firstName;
     this.lastName = lastName;
@@ -90,7 +97,6 @@ public class Student {
 
   /**
    * Setter for username.
-   * 
    */
   public void setUsername(String username) {
     this.username = username;
@@ -109,13 +115,6 @@ public class Student {
     this.email = email;
   }
 
-  /// **
-  // * Getter for grades.
-  // */
-  // public List<Grade> getGrade() {
-  // return grades;
-  // }
-
   /**
    * Gets the grade for a specified module.
    *
@@ -131,15 +130,6 @@ public class Student {
     }
     throw new NoGradeAvailableException();
   }
-
-  /// **
-  // * Setter for grades.
-  // */
-  // public void setGrades(List<Grade> grades) {
-  // this.grades = grades;
-  // }
-
-
 
   /**
    * Getter for Registrations.

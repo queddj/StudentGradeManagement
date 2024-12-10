@@ -67,14 +67,29 @@ public class Module {
     return mnc;
   }
 
+  /**
+   * Setter for code.
+   *
+   * @param code the code to be set
+   */
   public void setCode(String code) {
     this.code = code;
   }
 
+  /**
+   * Setter for name.
+   *
+   * @param name the name to be set
+   */
   public void setName(String name) {
     this.name = name;
   }
 
+  /**
+   * Setter for mnc.
+   *
+   * @param mnc sets whether or not the module is mandatory
+   */
   public void setMnc(boolean mnc) {
     this.mnc = mnc;
   }

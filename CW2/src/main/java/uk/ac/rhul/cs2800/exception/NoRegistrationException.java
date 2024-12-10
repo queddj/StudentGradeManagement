@@ -1,7 +1,8 @@
 package uk.ac.rhul.cs2800.exception;
 
 /**
- * NoRegistrationException class.
+ * NoRegistrationException class: Exception thrown when a user attempts to access grades for an
+ * unregistered module.
  */
 public class NoRegistrationException extends Exception {
   /**

@@ -12,14 +12,17 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 /**
- * SecurityConfig.
+ * Security configuration for the application, including CORS and CSRF settings.
  */
 @Configuration
 public class SecurityConfig {
 
   /**
-   * Bean.
-   * 
+   * Configures security settings including disabling CSRF and enabling CORS.
+   *
+   * @param http HttpSecurity to configure security settings
+   * @return SecurityFilterChain with configured settings
+   * @throws Exception if an error occurs during security configuration
    */
   @Bean
   public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -29,8 +32,9 @@ public class SecurityConfig {
   }
 
   /**
-   * Bean.
-   * 
+   * Configures the CORS settings for the application.
+   *
+   * @return CorsConfigurationSource with the defined CORS settings
    */
   @Bean
   public CorsConfigurationSource corsConfigurationSource() {
