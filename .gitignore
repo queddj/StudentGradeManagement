@@ -160,4 +160,6 @@ mvnw.cmd
 ### Ignore .gitignore itself ###
 .gitignore
 
+HELP.md
+
 # End of https://www.toptal.com/developers/gitignore/api/eclipse,java,maven,macos
