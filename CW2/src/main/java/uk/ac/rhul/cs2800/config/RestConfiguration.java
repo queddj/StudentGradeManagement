@@ -19,7 +19,7 @@ public class RestConfiguration implements RepositoryRestConfigurer {
   /**
    * Configures the repository.
    *
-   * @param config RepositoryRestConfiguration to configure REST endpoints
+   * @param config RepositoryRestConfiguration to configure REST end points
    * @param cors CorsRegistry to configure CORS mappings
    */
   @Override
